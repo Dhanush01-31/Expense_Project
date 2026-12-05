@@ -16,4 +16,5 @@ urlpatterns = [
     path('finance_rejection/<int:pk>/',finance_rejection,name='finance_rejection'),
     path('rejected_claims/',rejected_claims,name='rejected_claims'),
     path('approved_claims/',approved_claims,name='approved_claims'),
+    path('draft_action/<int:id>/',draft_action,name='draft_action'),
 ]

@@ -105,7 +105,7 @@ def expense_claim(request):
             messages.error(request, "Claim amount should be not a negative integer or 0")
             return redirect('claim_submit')
 
-        status = 'MANAGER_PENDING'
+        status = claims.STATUS[1][0]
 
         claim = claims.objects.create(claim_title=claim_title,amount=amount,claim_type=claim_type,description=description,status=status,user=user)
 
@@ -361,3 +361,28 @@ def approved_claims(request):
     approve_claims = claims.objects.filter(status='APPROVED')
 
     return render(request, 'approved_claims.html',{'approve_claims':approve_claims})
+
+
+@login_required(login_url='dashboard')
+def draft_action(request,id):
+    user = request.user
+
+    if user.is_authenticated and id:
+
+        try:
+            claim = claims.objects.get(id=id)
+        except claims.DoesNotExist:
+            messages.warning(request,'Claim Does not Exist')
+            return redirect('my_claims')
+
+        if claim.status == claims.STATUS[2][0]:
+            messages.warning(request,'This claim has already published')
+            return redirect('my_claims')
+
+        claim.status=claims.STATUS[2][0]
+
+        claim.save()
+
+        messages.success(request,'Your claim published successfully')
+
+    return redirect('my_claims')

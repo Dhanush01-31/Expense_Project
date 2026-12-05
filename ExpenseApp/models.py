@@ -11,6 +11,7 @@ class claims(models.Model):
                        ]
 
         STATUS = [('APPROVED','Approved'),
+                  ('DRAFT','Draft'),
                   ('MANAGER_PENDING','Manager Pending'),
                   ('FINANCE_PENDING','Finance Pending'),
                   ('REJECTED','Rejected'),

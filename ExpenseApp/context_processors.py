@@ -57,3 +57,40 @@ def rejected_count(request):
     return {'reject_count':reject_count}
 
 
+def draft_count(request):
+
+    user = request.user
+
+    if user and user.is_authenticated:
+
+        draft_pending = claims.objects.filter(user=user,status=claims.STATUS[1][0]).count()
+
+        return {'draft_pending':draft_pending}
+
+    return {'draft_pending':0}
+
+
+def manager_pending(request):
+
+    user =request.user
+
+    if user and user.is_authenticated:
+
+        manager_count = claims.objects.filter(status=claims.STATUS[2][0]).count()
+
+        return {'manager_count':manager_count}
+
+    return {'manager_count':0}
+
+
+def finance_pending(request):
+
+    user = request.user
+
+    if user and user.is_authenticated:
+
+        finance_count = claims.objects.filter(status=claims.STATUS[3][0]).count()
+
+        return {'finance_count':finance_count}
+
+    return {'finance_count':0}

@@ -95,16 +95,38 @@
                 <a class="nav-link {%if request.resolver_match.url_name == 'claim_submit' %}active{% endif %}" href="{% url 'claim_submit' %}"><i class="bi bi-grid me-1"></i>Claim submit</a>
                 {% for group in request.user.groups.all %}
                     {% if group.name == 'Manager' %}
-                        <a class="nav-link {%if request.resolver_match.url_name == 'manager_pending' %}active{% endif %}" href="{% url 'manager_pending' %}"><i class="bi bi-clock me-1"></i>pending request</a>
+                        <a class="nav-link {%if request.resolver_match.url_name == 'manager_pending' %}active{% endif %}" href="{% url 'manager_pending' %}"><i class="bi bi-clock me-1"></i>pending request<span class="badge rounded-pill text-dark mx-1 {% if manager_count %} bg-warning {% else %} bg-warning{% endif %}">
+                            {% if manager_count > 100 %}
+                                99+
+                            {% else %}
+                                {{ manager_count|default:0 }}
+                            {% endif %}
+                        </span></a>
                         <a class="nav-link {%if request.resolver_match.url_name == 'approved_claims' %}active{% endif %}" href="{% url 'approved_claims' %}"><i class="bi bi-check-circle me-1"></i>My approvals</a>
                         <a class="nav-link {%if request.resolver_match.url_name == 'rejected_claims' %}active{% endif %}" href="{% url 'rejected_claims' %}"><i class="bi bi-x-circle me-1"></i>Rejected claims</a>
                     {% elif group.name == 'Finance Manager' %}
-                        <a class="nav-link {%if request.resolver_match.url_name == 'finance_pending' %}active{% endif %}" href="{% url 'finance_pending' %}"><i class="bi bi-clock me-1"></i>pending request</a>
+                        <a class="nav-link {%if request.resolver_match.url_name == 'finance_pending' %}active{% endif %}" href="{% url 'finance_pending' %}"><i class="bi bi-clock me-1"></i>pending request
+                        <span class="badge rounded-pill text-dark {% if finance_count %} bg-warning {% else %} bg-warning {% endif %}">
+                            {% if finance_count > 100 %}
+                                99+
+                            {% else %}
+                                {{ finance_count|default:0 }}
+                            {% endif %}
+                        </span>
+                        </a>
                         <a class="nav-link {%if request.resolver_match.url_name == 'approved_claims' %}active{% endif %}" href="{% url 'approved_claims' %}"><i class="bi bi-check-circle me-1"></i>My approvals</a>
                         <a class="nav-link {%if request.resolver_match.url_name == 'rejected_claims' %}active{% endif %}" href="{% url 'rejected_claims' %}"><i class="bi bi-x-circle me-1"></i>Rejected claims</a>
                     {% endif %}
                 {% endfor %}
-                <a class="nav-link {%if request.resolver_match.url_name == 'my_claims' %}active{% endif %}" href="{% url 'my_claims' %}"><i class="bi bi-info-circle me-1"></i>My claims</a>
+                <a class="nav-link {%if request.resolver_match.url_name == 'my_claims' %}active{% endif %}" href="{% url 'my_claims' %}"><i class="bi bi-info-circle me-1"></i>My claims
+                <span class="badge rounded-pill text-dark {% if draft_pending %} bg-warning {% else %} bg-warning {% endif %}">
+                    {% if draft_pending %}
+                        99+
+                    {% else %}
+                        {{ draft_pending|default:0 }}
+                    {% endif %}
+                </span>
+                </a>
                 <a class="nav-link " href="{% url 'logout' %}"><i class="bi bi-arrow-bar-left me-1"></i>Logout</a>
             </div>
         </div>
