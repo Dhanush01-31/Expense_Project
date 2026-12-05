@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}My claims{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="card p-3 border">
+        <div class="card-header text-white">
+            <h5>My claims</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead>
+                        <th>Claim title</th>
+                        <th>Claim amount</th>
+                        <th>Claim type</th>
+                        <th>description</th>
+                        <th>Status</th>
+                    </thead>
+                    {% for claim in expense_claims %}
+                    <tr>
+                            <td>{{claim.claim_title}}</td>
+                            <td>{{claim.amount}}</td>
+                            <td>{{claim.claim_type}}</td>
+                            <td>{{claim.description}}</td>
+                            <td>
+                                {% if claim.status == 'PENDING' %}
+                                    <span class="badge round-pill bg-warning text-white">{{ claim.status }}</span>
+                                {% elif claim.status == 'MANAGER_PENDING' or claim.status == 'FINANCE_PENDING' %}
+                                    <span class="badge round-pill bg-info text-white">{{ claim.status }}</span>
+                                {% elif claim.status == 'REJECTED' %}
+                                    <span class="badge rounded-pill bg-danger text-white">{{ claim.status }}</span>
+                                {% else %}
+                                    <span class="badge rounded-pill bg-success text-white">{{ claim.status }}</span>
+                                {% endif %}
+                            </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

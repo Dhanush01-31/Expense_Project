@@ -1,0 +1,171 @@
+{% load static %}
+{% load django_bootstrap5 %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} {% endblock %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    {% bootstrap_css %}
+
+    {% bootstrap_javascript %}
+    <style>
+        .user-badge{
+            width: 50px;
+            height: 50px;
+            background-color: aliceblue; 
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+        }
+
+        .dashboard-banner{
+            background: linear-gradient(
+                120deg,
+                #2563eb,
+                #4f46e5,
+                #7c3aed
+            );
+            min-height: auto;
+            overflow: hidden;
+            transition: transform 0.2s ease-out, box-shadow 0.3s ease-out ;
+        }
+
+        .dashboard-banner:hover{
+            transform: translateY(-6px);
+            box-shadow: #060a13;
+        }
+
+        .cards{
+            transition: transform 0.2s ease-in-out,box-shadow 0.3s ease,border-color 0.2s ease;
+        }
+
+        .cards:hover{
+            transform: translateY(-7px);
+            box-shadow: 0px 10px 20px rgba(0,0,0,0.12);
+            border-color: #060a13;
+        }
+
+        .nav-link{
+            color: #060a13;
+            transition: transform 0.2s ease,background-color 0.3s ease,color 0.1s ease;
+        }
+
+        .nav-link:hover,.nav-link.active{
+            background: linear-gradient(
+                120deg,
+                #2563eb,
+                #4f46e5,
+                #7c3aed
+            );
+            overflow: hidden;
+            min-height: auto;
+            border-radius: 20px;
+            color: #fff;
+        }
+
+        .card-header{
+            background: linear-gradient(
+                120deg,
+                #2563eb,
+                #4f46e5,
+                #7c3aed
+            );
+            overflow: hidden;
+            min-height: auto;
+        }
+        
+
+
+    </style>
+</head>
+<body>
+    <div class="row w-100">
+        <div class="col-lg-2 sticky-top shadow-lg bg-white text-dark vh-100 rounded">
+            <div class="d-flex justify-content-center align-items-center mt-4 mb-4">
+                <div><i class="bi bi-wallet-fill me-2 text-primary"></i></div>
+                <h6 class="mt-2">Expense Tracker</h6>
+            </div>
+            <div class="nav flex-column gap-3 text-center">
+                <a class="nav-link {%if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}"><i class="bi bi-house me-1"></i>Dashboard</a>
+                <a class="nav-link {%if request.resolver_match.url_name == 'claim_submit' %}active{% endif %}" href="{% url 'claim_submit' %}"><i class="bi bi-grid me-1"></i>Claim submit</a>
+                {% for group in request.user.groups.all %}
+                    {% if group.name == 'Manager' %}
+                        <a class="nav-link {%if request.resolver_match.url_name == 'manager_pending' %}active{% endif %}" href="{% url 'manager_pending' %}"><i class="bi bi-clock me-1"></i>pending request</a>
+                        <a class="nav-link {%if request.resolver_match.url_name == 'approved_claims' %}active{% endif %}" href="{% url 'approved_claims' %}"><i class="bi bi-check-circle me-1"></i>My approvals</a>
+                        <a class="nav-link {%if request.resolver_match.url_name == 'rejected_claims' %}active{% endif %}" href="{% url 'rejected_claims' %}"><i class="bi bi-x-circle me-1"></i>Rejected claims</a>
+                    {% elif group.name == 'Finance Manager' %}
+                        <a class="nav-link {%if request.resolver_match.url_name == 'finance_pending' %}active{% endif %}" href="{% url 'finance_pending' %}"><i class="bi bi-clock me-1"></i>pending request</a>
+                        <a class="nav-link {%if request.resolver_match.url_name == 'approved_claims' %}active{% endif %}" href="{% url 'approved_claims' %}"><i class="bi bi-check-circle me-1"></i>My approvals</a>
+                        <a class="nav-link {%if request.resolver_match.url_name == 'rejected_claims' %}active{% endif %}" href="{% url 'rejected_claims' %}"><i class="bi bi-x-circle me-1"></i>Rejected claims</a>
+                    {% endif %}
+                {% endfor %}
+                <a class="nav-link {%if request.resolver_match.url_name == 'my_claims' %}active{% endif %}" href="{% url 'my_claims' %}"><i class="bi bi-info-circle me-1"></i>My claims</a>
+                <a class="nav-link " href="{% url 'logout' %}"><i class="bi bi-arrow-bar-left me-1"></i>Logout</a>
+            </div>
+        </div>
+        <div class="col-lg-10">
+            <div class="container-fluid">
+                <!---Navbar-->
+                <div class="container border-white shadow-lg mt-4 py-2 rounded-5 mb-4 d-flex justify-content-end align-items-center gap-3">
+                    <div class="mx-1 mt-1">
+                        <i class="bi bi-bell-fill"></i>
+                    </div>
+                    <div class="mx-2">
+                        <div class="user-badge">
+                            <p class="fw-semibold mt-3 fs-3">{{ request.user.username |first| upper }}</p>
+                        </div>
+                    </div>
+                </div>
+                <!--End of navbar-->
+
+                <!--jumbotron-->
+                <div class="container dashboard-banner text-white p-3 rounded-3 mb-4">
+                    <div class="row d-flex align-items-center">
+
+                    <div class="col-md-10">
+                        <h5>Welcome back {% if request.user.is_authenticated %}{{ request.user | upper }} {% endif %} !</h5>
+                        <p class="fw-semibold">Let's Manage your expenses</p>
+                    </div>
+                    <div class="col-md-2">
+                        <img src="{% static 'images/banner.png' %}" alt="banner" class="object-fit img-fluid rounded-4">
+                    </div>
+                    </div>                    
+                </div>
+            
+            <div class="container">
+            {% if messages %}
+                {% for msg in messages %}
+                    {% if msg.tags == 'success' %}
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            {{ msg }}
+                            <button  type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            {{ msg }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            {% endif %}  
+            </div>              
+
+                <!--end of jumbotron-->
+
+
+                <!--content block-->
+                {% block content %}
+
+                {% endblock %}
+                <!--End block-->
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

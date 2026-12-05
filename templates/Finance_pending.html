@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %} finance Pending {% endblock %}
+{% block content %}
+<div class="container">
+    <div class="card shadow-sm bordered">
+        <div class="card-header text-white">
+            Finance pending claims
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered">
+                    <thead>
+                        <th>Claim title</th>
+                        <th>Claim amount</th>
+                        <th>Claim type</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Submitted by</th>
+                        <th>Actions</th>
+                    </thead>
+                    {% for claim in finance_pendings %}
+                    <tr>
+                        <td>{{ claim.claim_title }}</td>
+                        <td>{{ claim.amount }}</td>
+                        <td>{{ claim.claim_type }}</td>
+                        <td>{{ claim.description }}</td>
+                        <td>{{claim.status}}</td>
+                        <td>{{claim.user}}</td>
+                        <td class="text-center">
+                            <a class="btn btn-sm bg-success text-white" href="{% url 'finance_approval' claim.id %}">Approve</a>
+                            <a class="btn btn-sm bg-danger text-white" href="{% url 'finance_rejection' claim.id %}">Reject</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-3">
+                            No finance pendings Found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

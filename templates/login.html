@@ -1,0 +1,46 @@
+{% extends 'auth_base.html' %}
+{% load static %}
+{% block title %}Login{% endblock %}
+{% block extra_css %}
+<style>
+    .card{
+        transition: transform 0.2s ease;
+    }
+    .card:hover{
+        transform: translateY(-6px);
+    }
+</style>
+{% endblock %}
+{% block content %}
+<div class="container-fluid vh-100 d-flex justify-content-center align-items-center">
+    <div class="card p-3 border-white rounded-2 shadow-lg w-25">
+        <div class="flex-cloumn">
+            <center>
+            <div class="rounded-circle p-2 d-inline-flex justify-content-center align-items-center">
+                <img src="{% static 'images/infinity.png' %}" alt="logo" class="object-fit img-fluid" style="height: 50px; width: 50px;">
+            </div>
+            <p class="text-Dark fw-semibold">Expense Tracker</p>
+            <div>
+            <small class="text-primary">Please give your creditianls to login </small>
+            </div>
+            </center>
+        </div>
+        <div class="card-body">
+            <form method="post" action="{% url 'login' %}">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Username or email<span class="text-danger mx-1">*</span></label>
+                    <input class="form-control" type="text" placeholder="Username or email" name="username" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">password<span class="text-danger mx-1">*</span></label>
+                    <input type="password" class="form-control" placeholder="password" name="password" required>
+                </div>
+                <div class="text-center mb-1">
+                    <button type="submit" class="btn-md bg-primary rounded-1 text-white">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

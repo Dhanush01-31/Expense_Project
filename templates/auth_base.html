@@ -1,0 +1,43 @@
+{% load django_bootstrap5 %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    {% bootstrap_css %}
+
+    {% block extra_css %}{% endblock %}
+
+    {% bootstrap_javascript %}
+
+</head>
+<body>
+    <div class="container-fluid mt-2">
+    
+    <div class="container mt-3">
+    {% if messages %}
+        {% for msg in messages %}
+            {% if msg.tags == 'success' %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{ msg }}
+                <button  type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% else %}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    {{ msg }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+    </div>
+
+        {% block content %}
+
+        {% endblock %}
+    </div>
+</body>
+</html>

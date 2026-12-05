@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+                <!--cards-->
+                <div class="container mb-3">
+                    <div class="row align-items-center justify-content-around">
+                        <div class="col-md-2 text-center  py-3 rounded-1 shadow-sm border p-3 cards">
+                            <i class="bi bi-wallet-fill fs-4 text-primary"></i>
+                            <p class="fw-semibold">{{total_count}}</p>
+                            <p class="">Total expenses</p>
+                        </div>
+                        <div class="col-md-2 text-center py-3 rounded-1 shadow-sm border p-3 cards">
+                            <i class="bi bi-check-circle-fill fs-4 text-success"></i>
+                            <p class="fw-semibold">{{approve_count}}</p>
+                            <p class="">Accepted claims</p>
+                        </div>
+                        <div class="col-md-2 text-center py-3 rounded-1 shadow-sm border p-3 cards">
+                            <i class="bi bi-x-circle-fill fs-4 text-danger"></i>
+                            <p class="fw-semibold">{{reject_count}}</p>
+                            <p class="">Rejected Claims</p>
+                        </div>
+                        <div class="col-md-2 text-center py-3 rounded-1 shadow-sm border p-3 cards">
+                            <i class="bi bi-clock-fill text-warning fs-4"></i>
+                            <p class="fw-semibold">{{ pending_count }}</p>
+                            <p class="">Pending claims</p>
+                        </div>
+                    </div>
+                </div>
+
+{% endblock %}

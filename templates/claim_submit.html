@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Claim submit{% endblock %}
+{% block content %}
+                <div class="container">
+                    <div class="card p-2 rounded-2 border">
+                        <div class="card-header text-white">
+                            <h5>Submit claims</h5>
+                        </div>
+                        <div class="card-body">
+                            <form method="post" action="{% url 'expense_claim' %}">
+                                {% csrf_token %}
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Claim title<span class="text-danger">*</span></label>
+                                        <input class="form-control" type="text" name="claim_title" placeholder="claim_type" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">amount<span class="text-danger">*</span></label>
+                                        <input class="form-control" type="number" name="amount" placeholder="eg:10,000" required>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Claim types<span class="text-danger">*</span></label>
+                                         <select class="form-select" name="claim_types">
+                                            {% for index,type in claim_types %}
+                                                <option value="{{ type }}">{{ type }}</option>
+                                            {% endfor %}
+                                         </select>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Description<span class="text-danger">*</span></label>
+                                    <textarea class="form-control" name="description" placeholder="Enter claim details or comments" required>
+
+                                    </textarea>
+                                </div>
+                                <div class="mb-1 d-inline-flex justify-content-end">
+                                    <button type="submit" class="btn-md bg-primary text-white rounded-1">Submit</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Manager Pending{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="card-header text-white">
+            Approved Claims
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered">
+                    <thead>
+                        <th>Claim title</th>
+                        <th>Claim amount</th>
+                        <th>Claim type</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Submitted by</th>
+                    </thead>
+                    {% for claim in approve_claims %}
+                    <tr>
+                        <td>{{ claim.claim_title }}</td>
+                        <td>{{ claim.amount }}</td>
+                        <td>{{ claim.claim_type }}</td>
+                        <td>{{ claim.description }}</td>
+                        <td>{{claim.status}}</td>
+                        <td>{{claim.user}}</td>
+                    {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-3">No pending requests found. </td>
+                        </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
